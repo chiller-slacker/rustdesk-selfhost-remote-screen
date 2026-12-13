@@ -2,7 +2,7 @@
 
 用自己的服务器做 RustDesk 中继，把「手机/电脑（控制端）」和「电脑里的 Android 虚拟机/被控设备（被控端）」接起来，免费远程控屏。
 
-主机通过 SSH 连服务器和被控端，整套流程可以在主机上交给 AI 跑完，唯一瑞不下来的只有被控端那一次系统投屏授权。
+主机通过 SSH 连服务器和被控端，整套流程可以在主机上交给 AI 跑完，摆不平的只有被控端那一次系统投屏授权，必须有人上手点三下。
 
 ```
 手机 / 电脑（控制端） ── 中继服务器 ── 电脑里的 Android 虚拟机 / 被控设备（被控端）
@@ -12,7 +12,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `RustDesk-1.5.5-arm64.apk` | 控制端手机安装的 RustDesk 安装包（官方 1.5.5 aarch64 构建，29 MB）。仓库根目录一份，[Releases](https://github.com/chiller-slacker/rustdesk-selfhost-remote-screen/releases/tag/v1.5.5) 里也挂了一份 |
+| `RustDesk-1.5.5-arm64.apk` | 控制端手机安装的 RustDesk 安装包（官方 1.5.5 aarch64 构建，29 MB）。仓库根目录一份，[Releases v1.5.5](https://github.com/chiller-slacker/rustdesk-selfhost-remote-screen/releases/tag/v1.5.5) 里也挂了一份 |
 | `手机远程控屏-自建中继服务器-AI复现指南.md` | 给 AI 执行的手册，分服务器 / 被控端 / 控制端三段，IP、Key、设备 ID 全是占位符 |
 | `使用说明.txt` | 给人看的整体流程和排查顺序，纯文本，手机上也能直接看 |
 | `LICENSE` | 本仓库文档的授权（MIT） |
