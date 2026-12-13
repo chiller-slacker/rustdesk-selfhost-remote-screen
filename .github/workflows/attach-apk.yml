@@ -1,0 +1,41 @@
+name: attach-apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/attach-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download official RustDesk apk
+        run: |
+          curl -fL --retry 5 --retry-delay 3 -o RustDesk-1.5.5-arm64.apk \
+            https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-aarch64-signed.apk
+          ls -l RustDesk-1.5.5-arm64.apk
+          sha256sum RustDesk-1.5.5-arm64.apk
+
+      - name: Commit apk into repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add RustDesk-1.5.5-arm64.apk
+          git commit -m "add RustDesk 1.5.5 arm64 apk"
+          git push origin HEAD:main
+
+      - name: Publish release with apk asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.5.5 RustDesk-1.5.5-arm64.apk \
+            --title "RustDesk 1.5.5 arm64" \
+            --notes "控制端手机安装用的 RustDesk 安装包，官方 1.5.5 aarch64 构建。iOS 之外的安卓手机基本都是 arm64；32 位老设备请到 rustdesk/rustdesk 官方 releases 下载 universal 包。" \
+            || true
